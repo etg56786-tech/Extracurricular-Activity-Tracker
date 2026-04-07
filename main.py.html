@@ -1,0 +1,289 @@
+<html>
+<head>
+<title>main.py</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #7a7e85;}
+.s1 { color: #bcbec4;}
+.s2 { color: #cf8e6d;}
+.s3 { color: #bcbec4;}
+.s4 { color: #6aab73;}
+.s5 { color: #2aacb8;}
+</style>
+</head>
+<body bgcolor="#191a1c">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+main.py</font>
+</center></td></tr></table>
+<pre><span class="s0">#Extracurricular Activity List</span>
+<span class="s2">import </span><span class="s1">datetime</span>
+<span class="s2">import </span><span class="s1">json</span>
+
+<span class="s1">extracurriculars </span><span class="s3">= {</span>
+    <span class="s4">&quot;volunteer&quot;</span><span class="s3">: [],</span>
+    <span class="s4">&quot;creative&quot;</span><span class="s3">: [],</span>
+    <span class="s4">&quot;leadership&quot;</span><span class="s3">: [],</span>
+    <span class="s4">&quot;stem&quot;</span><span class="s3">: []</span>
+<span class="s3">}</span>
+<span class="s2">def </span><span class="s1">saveProgram</span><span class="s3">():</span>
+    <span class="s2">try</span><span class="s3">:</span>
+        <span class="s1">toSave </span><span class="s3">= {}</span>
+
+        <span class="s2">for </span><span class="s1">category </span><span class="s2">in </span><span class="s1">extracurriculars</span><span class="s3">:</span>
+            <span class="s1">toSave</span><span class="s3">[</span><span class="s1">category</span><span class="s3">] = []</span>
+
+            <span class="s2">for </span><span class="s1">act </span><span class="s2">in </span><span class="s1">extracurriculars</span><span class="s3">[</span><span class="s1">category</span><span class="s3">]:</span>
+                <span class="s1">toSave</span><span class="s3">[</span><span class="s1">category</span><span class="s3">].</span><span class="s1">append</span><span class="s3">(</span><span class="s1">act</span><span class="s3">.</span><span class="s1">toDict</span><span class="s3">())</span>
+
+
+        <span class="s2">with </span><span class="s1">open</span><span class="s3">(</span><span class="s4">&quot;extracurriculars.json&quot;</span><span class="s3">, </span><span class="s4">&quot;w&quot;</span><span class="s3">) </span><span class="s2">as </span><span class="s1">outfile</span><span class="s3">:</span>
+            <span class="s1">json</span><span class="s3">.</span><span class="s1">dump</span><span class="s3">(</span><span class="s1">toSave</span><span class="s3">, </span><span class="s1">outfile</span><span class="s3">, </span><span class="s1">default</span><span class="s3">=</span><span class="s1">str</span><span class="s3">)</span>
+    <span class="s2">except </span><span class="s1">FileNotFoundError</span><span class="s3">:</span>
+        <span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;File not found.&quot;</span><span class="s3">)</span>
+
+<span class="s2">def </span><span class="s1">loadProgram</span><span class="s3">():</span>
+    <span class="s2">global </span><span class="s1">extracurriculars</span>
+    <span class="s2">try</span><span class="s3">:</span>
+        <span class="s2">with </span><span class="s1">open</span><span class="s3">(</span><span class="s4">&quot;extracurriculars.json&quot;</span><span class="s3">, </span><span class="s4">&quot;r&quot;</span><span class="s3">) </span><span class="s2">as </span><span class="s1">outfile</span><span class="s3">:</span>
+            <span class="s1">extracurriculars </span><span class="s3">= </span><span class="s1">json</span><span class="s3">.</span><span class="s1">load</span><span class="s3">(</span><span class="s1">outfile</span><span class="s3">)</span>
+            <span class="s2">for </span><span class="s1">category </span><span class="s2">in </span><span class="s1">extracurriculars</span><span class="s3">:</span>
+                <span class="s1">extracurriculars</span><span class="s3">[</span><span class="s1">category</span><span class="s3">] = [</span>
+                    <span class="s1">Activity</span><span class="s3">(</span>
+                        <span class="s1">act</span><span class="s3">[</span><span class="s4">&quot;name&quot;</span><span class="s3">],</span>
+                        <span class="s1">act</span><span class="s3">[</span><span class="s4">&quot;category&quot;</span><span class="s3">],</span>
+                        <span class="s1">act</span><span class="s3">[</span><span class="s4">&quot;role&quot;</span><span class="s3">],</span>
+                        <span class="s1">datetime</span><span class="s3">.</span><span class="s1">datetime</span><span class="s3">.</span><span class="s1">strptime</span><span class="s3">(</span><span class="s1">act</span><span class="s3">[</span><span class="s4">&quot;startTime&quot;</span><span class="s3">], </span><span class="s4">&quot;%Y-%m-%d %H:%M:%S&quot;</span><span class="s3">)</span>
+                    <span class="s3">)</span>
+                    <span class="s2">for </span><span class="s1">act </span><span class="s2">in </span><span class="s1">extracurriculars</span><span class="s3">[</span><span class="s1">category</span><span class="s3">]</span>
+                <span class="s3">]</span>
+            <span class="s2">return </span><span class="s1">extracurriculars</span>
+    <span class="s2">except </span><span class="s1">FileNotFoundError</span><span class="s3">:</span>
+        <span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;File not found.&quot;</span><span class="s3">)</span>
+        <span class="s1">extracurriculars </span><span class="s3">= {</span>
+            <span class="s4">&quot;volunteer&quot;</span><span class="s3">: [],</span>
+            <span class="s4">&quot;creative&quot;</span><span class="s3">: [],</span>
+            <span class="s4">&quot;leadership&quot;</span><span class="s3">: [],</span>
+            <span class="s4">&quot;stem&quot;</span><span class="s3">: []</span>
+        <span class="s3">}</span>
+<span class="s2">class </span><span class="s1">Activity</span><span class="s3">:</span>
+    <span class="s2">def </span><span class="s1">__init__</span><span class="s3">(</span><span class="s1">self</span><span class="s3">, </span><span class="s1">name</span><span class="s3">, </span><span class="s1">category</span><span class="s3">, </span><span class="s1">role</span><span class="s3">, </span><span class="s1">startTime</span><span class="s3">):</span>
+        <span class="s1">self</span><span class="s3">.</span><span class="s1">name </span><span class="s3">= </span><span class="s1">name</span>
+        <span class="s1">self</span><span class="s3">.</span><span class="s1">category </span><span class="s3">= </span><span class="s1">category</span>
+        <span class="s1">self</span><span class="s3">.</span><span class="s1">role </span><span class="s3">= </span><span class="s1">role</span>
+        <span class="s1">self</span><span class="s3">.</span><span class="s1">startTime </span><span class="s3">= </span><span class="s1">startTime</span>
+
+    <span class="s2">def </span><span class="s1">getTime</span><span class="s3">(</span><span class="s1">self</span><span class="s3">):</span>
+        <span class="s1">now </span><span class="s3">= </span><span class="s1">datetime</span><span class="s3">.</span><span class="s1">datetime</span><span class="s3">.</span><span class="s1">now</span><span class="s3">()</span>
+        <span class="s1">start </span><span class="s3">= </span><span class="s1">now </span><span class="s3">- </span><span class="s1">self</span><span class="s3">.</span><span class="s1">startTime</span>
+
+        <span class="s1">days </span><span class="s3">= </span><span class="s1">start</span><span class="s3">.</span><span class="s1">days</span>
+        <span class="s1">years </span><span class="s3">= </span><span class="s1">days</span><span class="s3">// </span><span class="s5">365</span>
+        <span class="s1">months </span><span class="s3">= (</span><span class="s1">days </span><span class="s3">% </span><span class="s5">365</span><span class="s3">) // </span><span class="s5">30</span>
+
+        <span class="s2">if </span><span class="s1">years </span><span class="s3">&gt; </span><span class="s5">0</span><span class="s3">:</span>
+            <span class="s2">return </span><span class="s4">f&quot;</span><span class="s2">{</span><span class="s1">years</span><span class="s2">}</span><span class="s4">y </span><span class="s2">{</span><span class="s1">months</span><span class="s2">}</span><span class="s4">m&quot;</span>
+        <span class="s2">elif </span><span class="s1">months </span><span class="s3">&gt; </span><span class="s5">0</span><span class="s3">:</span>
+            <span class="s2">return </span><span class="s4">f&quot;</span><span class="s2">{</span><span class="s1">months</span><span class="s2">}</span><span class="s4">m&quot;</span>
+        <span class="s2">else</span><span class="s3">:</span>
+            <span class="s2">return </span><span class="s4">f&quot;</span><span class="s2">{</span><span class="s1">days</span><span class="s2">}</span><span class="s4">d&quot;</span>
+
+    <span class="s2">def </span><span class="s1">toDict</span><span class="s3">(</span><span class="s1">self</span><span class="s3">):</span>
+        <span class="s2">return </span><span class="s3">{</span>
+            <span class="s4">&quot;name&quot;</span><span class="s3">: </span><span class="s1">self</span><span class="s3">.</span><span class="s1">name</span><span class="s3">,</span>
+            <span class="s4">&quot;category&quot;</span><span class="s3">: </span><span class="s1">self</span><span class="s3">.</span><span class="s1">category</span><span class="s3">,</span>
+            <span class="s4">&quot;role&quot;</span><span class="s3">: </span><span class="s1">self</span><span class="s3">.</span><span class="s1">role</span><span class="s3">,</span>
+            <span class="s4">&quot;startTime&quot;</span><span class="s3">: </span><span class="s1">self</span><span class="s3">.</span><span class="s1">startTime</span><span class="s3">.</span><span class="s1">strftime</span><span class="s3">(</span><span class="s4">&quot;%Y-%m-%d %H:%M:%S&quot;</span><span class="s3">)</span>
+        <span class="s3">}</span>
+    <span class="s2">def </span><span class="s1">fullActivity</span><span class="s3">(</span><span class="s1">self</span><span class="s3">):</span>
+        <span class="s2">return </span><span class="s3">[</span><span class="s1">self</span><span class="s3">.</span><span class="s1">name</span><span class="s3">, </span><span class="s1">self</span><span class="s3">.</span><span class="s1">category</span><span class="s3">, </span><span class="s1">self</span><span class="s3">.</span><span class="s1">role</span><span class="s3">, </span><span class="s1">self</span><span class="s3">.</span><span class="s1">getTime</span><span class="s3">()]</span>
+<span class="s2">def </span><span class="s1">addExtracurricular</span><span class="s3">():</span>
+    <span class="s1">name </span><span class="s3">= </span><span class="s1">input</span><span class="s3">(</span><span class="s4">&quot;Please enter the name: &quot;</span><span class="s3">)</span>
+    <span class="s1">category </span><span class="s3">= </span><span class="s1">input</span><span class="s3">(</span><span class="s4">&quot;Please enter the category of the EC: &quot;</span><span class="s3">).</span><span class="s1">lower</span><span class="s3">().</span><span class="s1">strip</span><span class="s3">()</span>
+    <span class="s1">role </span><span class="s3">= </span><span class="s1">input</span><span class="s3">(</span><span class="s4">&quot;Please enter the name of your role: &quot;</span><span class="s3">)</span>
+    <span class="s1">startTime </span><span class="s3">= </span><span class="s1">input</span><span class="s3">(</span><span class="s4">&quot;Enter start time: &quot;</span><span class="s3">)</span>
+    <span class="s2">try</span><span class="s3">:</span>
+        <span class="s1">startTime </span><span class="s3">= </span><span class="s1">datetime</span><span class="s3">.</span><span class="s1">datetime</span><span class="s3">.</span><span class="s1">strptime</span><span class="s3">(</span><span class="s1">startTime</span><span class="s3">, </span><span class="s4">&quot;%Y-%m-%d&quot;</span><span class="s3">)</span>
+    <span class="s2">except </span><span class="s1">ValueError</span><span class="s3">:</span>
+        <span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;Invalid date format. Use YYYY-MM-DD format.&quot;</span><span class="s3">)</span>
+    <span class="s1">activity </span><span class="s3">= </span><span class="s1">Activity</span><span class="s3">(</span><span class="s1">name</span><span class="s3">, </span><span class="s1">category</span><span class="s3">, </span><span class="s1">role</span><span class="s3">, </span><span class="s1">startTime</span><span class="s3">)</span>
+    <span class="s1">adding </span><span class="s3">= </span><span class="s2">True</span>
+    <span class="s2">while </span><span class="s1">adding</span><span class="s3">:</span>
+        <span class="s2">if </span><span class="s1">category </span><span class="s2">not in </span><span class="s1">extracurriculars</span><span class="s3">:</span>
+            <span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;Invalid category.&quot;</span><span class="s3">)</span>
+            <span class="s1">category </span><span class="s3">= </span><span class="s1">input</span><span class="s3">(</span><span class="s4">&quot;Please enter the category of the EC: &quot;</span><span class="s3">).</span><span class="s1">lower</span><span class="s3">().</span><span class="s1">strip</span><span class="s3">()</span>
+        <span class="s2">else</span><span class="s3">:</span>
+            <span class="s1">extracurriculars</span><span class="s3">[</span><span class="s1">category</span><span class="s3">].</span><span class="s1">append</span><span class="s3">(</span><span class="s1">activity</span><span class="s3">)</span>
+            <span class="s1">adding </span><span class="s3">= </span><span class="s2">False</span>
+    <span class="s2">return </span><span class="s1">activity</span>
+
+<span class="s2">def </span><span class="s1">checkCategoriesifequalZero</span><span class="s3">():</span>
+    <span class="s2">pass </span><span class="s0">#implement the thingies from remove category</span>
+
+<span class="s2">def </span><span class="s1">viewCategory</span><span class="s3">():</span>
+    <span class="s1">category </span><span class="s3">= </span><span class="s1">input</span><span class="s3">(</span><span class="s4">&quot;Please enter the category of the EC: &quot;</span><span class="s3">)</span>
+
+    <span class="s2">if </span><span class="s1">category </span><span class="s2">not in </span><span class="s1">extracurriculars</span><span class="s3">:</span>
+        <span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;Invalid category.&quot;</span><span class="s3">)</span>
+        <span class="s2">return</span>
+
+    <span class="s1">print</span><span class="s3">(</span><span class="s4">f&quot;</span><span class="s2">{</span><span class="s1">category</span><span class="s2">}</span><span class="s4">:</span><span class="s2">\n</span><span class="s4">&quot;</span><span class="s3">)</span>
+    <span class="s1">activity </span><span class="s3">= </span><span class="s1">extracurriculars</span><span class="s3">[</span><span class="s1">category</span><span class="s3">]</span>
+    <span class="s2">if not </span><span class="s1">activity</span><span class="s3">:</span>
+        <span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;There are no activities.&quot;</span><span class="s3">)</span>
+        <span class="s2">return</span>
+
+    <span class="s2">for </span><span class="s1">_</span><span class="s3">, </span><span class="s1">actions </span><span class="s2">in </span><span class="s1">enumerate</span><span class="s3">(</span><span class="s1">activity</span><span class="s3">, </span><span class="s5">1</span><span class="s3">):</span>
+        <span class="s1">print</span><span class="s3">(</span><span class="s4">f&quot;</span><span class="s2">{</span><span class="s1">_</span><span class="s2">}</span><span class="s4">: </span><span class="s2">{</span><span class="s1">actions</span><span class="s3">.</span><span class="s1">name</span><span class="s2">} {</span><span class="s1">actions</span><span class="s3">.</span><span class="s1">role</span><span class="s2">} </span><span class="s4">- </span><span class="s2">{</span><span class="s1">actions</span><span class="s3">.</span><span class="s1">getTime</span><span class="s3">()</span><span class="s2">}</span><span class="s4">&quot;</span><span class="s3">)</span>
+
+
+<span class="s2">def </span><span class="s1">viewExtracurriculars</span><span class="s3">():</span>
+    <span class="s2">for </span><span class="s1">category </span><span class="s2">in </span><span class="s1">extracurriculars</span><span class="s3">:</span>
+        <span class="s1">cat </span><span class="s3">= </span><span class="s1">category</span><span class="s3">.</span><span class="s1">lower</span><span class="s3">().</span><span class="s1">strip</span><span class="s3">()</span>
+
+        <span class="s1">print</span><span class="s3">(</span><span class="s4">f&quot;</span><span class="s2">{</span><span class="s1">cat</span><span class="s3">[</span><span class="s5">0</span><span class="s3">:</span><span class="s5">1</span><span class="s3">].</span><span class="s1">upper</span><span class="s3">() + </span><span class="s1">cat</span><span class="s3">[</span><span class="s5">1</span><span class="s3">:]</span><span class="s2">}</span><span class="s4">:&quot;</span><span class="s3">)</span>
+        <span class="s1">activity </span><span class="s3">= </span><span class="s1">extracurriculars</span><span class="s3">[</span><span class="s1">category</span><span class="s3">]</span>
+        <span class="s2">if not </span><span class="s1">activity</span><span class="s3">:</span>
+            <span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;There are no activities.</span><span class="s2">\n</span><span class="s4">&quot;</span><span class="s3">)</span>
+
+        <span class="s2">for </span><span class="s1">_</span><span class="s3">, </span><span class="s1">actions </span><span class="s2">in </span><span class="s1">enumerate</span><span class="s3">(</span><span class="s1">activity</span><span class="s3">, </span><span class="s5">1</span><span class="s3">):</span>
+            <span class="s1">print</span><span class="s3">(</span><span class="s4">f&quot;</span><span class="s2">{</span><span class="s1">_</span><span class="s2">}</span><span class="s4">: </span><span class="s2">{</span><span class="s1">actions</span><span class="s3">.</span><span class="s1">name</span><span class="s2">} {</span><span class="s1">actions</span><span class="s3">.</span><span class="s1">role</span><span class="s2">} </span><span class="s4">- </span><span class="s2">{</span><span class="s1">actions</span><span class="s3">.</span><span class="s1">getTime</span><span class="s3">()</span><span class="s2">}</span><span class="s4">&quot;</span><span class="s3">)</span>
+
+<span class="s2">def </span><span class="s1">removeExtracurricular</span><span class="s3">():</span>
+    <span class="s1">viewExtracurriculars</span><span class="s3">()</span>
+    <span class="s1">check </span><span class="s3">= </span><span class="s5">0</span>
+    <span class="s2">for </span><span class="s1">category </span><span class="s2">in </span><span class="s1">extracurriculars</span><span class="s3">:</span>
+        <span class="s2">if </span><span class="s1">len</span><span class="s3">(</span><span class="s1">extracurriculars</span><span class="s3">[</span><span class="s1">category</span><span class="s3">]) == </span><span class="s5">0</span><span class="s3">:</span>
+            <span class="s1">check </span><span class="s3">+= </span><span class="s5">1</span>
+        <span class="s2">else</span><span class="s3">:</span>
+            <span class="s2">continue</span>
+
+    <span class="s2">if </span><span class="s1">check </span><span class="s3">== </span><span class="s5">4</span><span class="s3">:</span>
+        <span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;There are no activities.&quot;</span><span class="s3">)</span>
+    <span class="s2">else</span><span class="s3">:</span>
+        <span class="s1">category </span><span class="s3">= </span><span class="s1">input</span><span class="s3">(</span><span class="s4">&quot;From which category do you want to remove the activity(s): &quot;</span><span class="s3">).</span><span class="s1">lower</span><span class="s3">().</span><span class="s1">strip</span><span class="s3">()</span>
+        <span class="s2">while </span><span class="s1">category </span><span class="s2">not in </span><span class="s1">extracurriculars</span><span class="s3">:</span>
+            <span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;Invalid category.&quot;</span><span class="s3">)</span>
+            <span class="s1">category </span><span class="s3">= </span><span class="s1">input</span><span class="s3">(</span><span class="s4">&quot;Please enter the category of the EC: &quot;</span><span class="s3">).</span><span class="s1">lower</span><span class="s3">().</span><span class="s1">strip</span><span class="s3">()</span>
+        <span class="s1">activity </span><span class="s3">= </span><span class="s1">extracurriculars</span><span class="s3">[</span><span class="s1">category</span><span class="s3">]</span>
+        <span class="s1">action </span><span class="s3">= </span><span class="s1">int</span><span class="s3">(</span><span class="s1">input</span><span class="s3">(</span><span class="s4">&quot;Please enter the number of the item you would like to remove.&quot;</span><span class="s3">).</span><span class="s1">lower</span><span class="s3">().</span><span class="s1">strip</span><span class="s3">())</span>
+        <span class="s2">try</span><span class="s3">:</span>
+            <span class="s1">extracurriculars</span><span class="s3">[</span><span class="s1">category</span><span class="s3">].</span><span class="s1">pop</span><span class="s3">(</span><span class="s1">action</span><span class="s3">-</span><span class="s5">1</span><span class="s3">)</span>
+        <span class="s2">except </span><span class="s1">IndexError</span><span class="s3">:</span>
+            <span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;Invalid number.&quot;</span><span class="s3">)</span>
+
+
+
+
+<span class="s2">def </span><span class="s1">searchExtracurricular</span><span class="s3">():</span>
+    <span class="s1">viewExtracurriculars</span><span class="s3">()</span>
+    <span class="s1">check </span><span class="s3">= </span><span class="s5">0</span>
+    <span class="s2">for </span><span class="s1">category </span><span class="s2">in </span><span class="s1">extracurriculars</span><span class="s3">:</span>
+        <span class="s2">if </span><span class="s1">len</span><span class="s3">(</span><span class="s1">extracurriculars</span><span class="s3">[</span><span class="s1">category</span><span class="s3">]) == </span><span class="s5">0</span><span class="s3">:</span>
+            <span class="s1">check </span><span class="s3">+= </span><span class="s5">1</span>
+        <span class="s2">else</span><span class="s3">:</span>
+            <span class="s2">continue</span>
+
+    <span class="s2">if </span><span class="s1">check </span><span class="s3">== </span><span class="s5">4</span><span class="s3">:</span>
+        <span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;There are no activities.&quot;</span><span class="s3">)</span>
+    <span class="s2">else</span><span class="s3">:</span>
+        <span class="s1">found </span><span class="s3">= </span><span class="s2">False</span>
+        <span class="s1">searchActivity </span><span class="s3">= </span><span class="s1">input</span><span class="s3">(</span><span class="s4">&quot;What activity would you like to search for? &quot;</span><span class="s3">)</span>
+        <span class="s2">for </span><span class="s1">category </span><span class="s2">in </span><span class="s1">extracurriculars</span><span class="s3">:</span>
+            <span class="s2">for </span><span class="s1">activity </span><span class="s2">in </span><span class="s1">extracurriculars</span><span class="s3">[</span><span class="s1">category</span><span class="s3">]:</span>
+                <span class="s2">if </span><span class="s1">searchActivity</span><span class="s3">.</span><span class="s1">lower</span><span class="s3">() </span><span class="s2">in </span><span class="s1">activity</span><span class="s3">.</span><span class="s1">name</span><span class="s3">.</span><span class="s1">lower</span><span class="s3">() </span><span class="s2">or </span><span class="s1">searchActivity</span><span class="s3">.</span><span class="s1">lower</span><span class="s3">() </span><span class="s2">in </span><span class="s1">activity</span><span class="s3">.</span><span class="s1">role</span><span class="s3">.</span><span class="s1">lower</span><span class="s3">():</span>
+                    <span class="s1">print</span><span class="s3">(</span><span class="s4">f&quot;</span><span class="s2">{</span><span class="s1">category</span><span class="s3">.</span><span class="s1">capitalize</span><span class="s3">()</span><span class="s2">}</span><span class="s4">: </span><span class="s2">{</span><span class="s1">activity</span><span class="s3">.</span><span class="s1">name</span><span class="s2">} </span><span class="s4">(</span><span class="s2">{</span><span class="s1">activity</span><span class="s3">.</span><span class="s1">role</span><span class="s2">}</span><span class="s4">) - </span><span class="s2">{</span><span class="s1">activity</span><span class="s3">.</span><span class="s1">getTime</span><span class="s3">()</span><span class="s2">}</span><span class="s4">&quot;</span><span class="s3">)</span>
+                    <span class="s1">found </span><span class="s3">= </span><span class="s2">True</span>
+            <span class="s2">if not </span><span class="s1">found</span><span class="s3">:</span>
+                <span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;No activity of the sort found.&quot;</span><span class="s3">)</span>
+
+
+<span class="s2">def </span><span class="s1">editExtracurricular</span><span class="s3">():</span>
+    <span class="s1">viewExtracurriculars</span><span class="s3">()</span>
+    <span class="s1">check </span><span class="s3">= </span><span class="s5">0</span>
+    <span class="s2">for </span><span class="s1">category </span><span class="s2">in </span><span class="s1">extracurriculars</span><span class="s3">:</span>
+        <span class="s2">if </span><span class="s1">len</span><span class="s3">(</span><span class="s1">extracurriculars</span><span class="s3">[</span><span class="s1">category</span><span class="s3">]) == </span><span class="s5">0</span><span class="s3">:</span>
+            <span class="s1">check </span><span class="s3">+= </span><span class="s5">1</span>
+        <span class="s2">else</span><span class="s3">:</span>
+            <span class="s2">continue</span>
+
+    <span class="s2">if </span><span class="s1">check </span><span class="s3">== </span><span class="s5">4</span><span class="s3">:</span>
+        <span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;There are no activities.&quot;</span><span class="s3">)</span>
+    <span class="s2">else</span><span class="s3">:</span>
+        <span class="s1">found </span><span class="s3">= </span><span class="s2">False</span>
+        <span class="s1">searchActivity </span><span class="s3">= </span><span class="s1">input</span><span class="s3">(</span><span class="s4">&quot;What activity would you like to edit? &quot;</span><span class="s3">)</span>
+        <span class="s2">for </span><span class="s1">category </span><span class="s2">in </span><span class="s1">extracurriculars</span><span class="s3">:</span>
+            <span class="s2">for </span><span class="s1">activity </span><span class="s2">in </span><span class="s1">extracurriculars</span><span class="s3">[</span><span class="s1">category</span><span class="s3">]:</span>
+                <span class="s2">if </span><span class="s1">searchActivity</span><span class="s3">.</span><span class="s1">lower</span><span class="s3">() </span><span class="s2">in </span><span class="s1">activity</span><span class="s3">.</span><span class="s1">name</span><span class="s3">.</span><span class="s1">lower</span><span class="s3">() </span><span class="s2">or </span><span class="s1">searchActivity</span><span class="s3">.</span><span class="s1">lower</span><span class="s3">() </span><span class="s2">in </span><span class="s1">activity</span><span class="s3">.</span><span class="s1">role</span><span class="s3">.</span><span class="s1">lower</span><span class="s3">():</span>
+                    <span class="s1">print</span><span class="s3">(</span><span class="s4">f&quot;</span><span class="s2">{</span><span class="s1">category</span><span class="s3">.</span><span class="s1">capitalize</span><span class="s3">()</span><span class="s2">}</span><span class="s4">: </span><span class="s2">{</span><span class="s1">activity</span><span class="s3">.</span><span class="s1">name</span><span class="s2">} </span><span class="s4">(</span><span class="s2">{</span><span class="s1">activity</span><span class="s3">.</span><span class="s1">role</span><span class="s2">}</span><span class="s4">) - </span><span class="s2">{</span><span class="s1">activity</span><span class="s3">.</span><span class="s1">getTime</span><span class="s3">()</span><span class="s2">}</span><span class="s4">&quot;</span><span class="s3">)</span>
+                    <span class="s1">found </span><span class="s3">= </span><span class="s2">True</span>
+                    <span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;Name&quot;</span><span class="s3">)</span>
+                    <span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;Role&quot;</span><span class="s3">)</span>
+                    <span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;start time&quot;</span><span class="s3">)</span>
+                    <span class="s1">editActivity </span><span class="s3">= </span><span class="s1">input</span><span class="s3">(</span><span class="s4">&quot;What would you like to edit? &quot;</span><span class="s3">).</span><span class="s1">lower</span><span class="s3">().</span><span class="s1">strip</span><span class="s3">()</span>
+                    <span class="s2">if </span><span class="s1">editActivity </span><span class="s3">== </span><span class="s4">&quot;name&quot;</span><span class="s3">:</span>
+                        <span class="s1">activity</span><span class="s3">.</span><span class="s1">name </span><span class="s3">= </span><span class="s1">input</span><span class="s3">(</span><span class="s4">&quot;Please enter the name of the activity: &quot;</span><span class="s3">)</span>
+                        <span class="s1">print</span><span class="s3">(</span><span class="s4">f&quot;</span><span class="s2">{</span><span class="s1">activity</span><span class="s3">.</span><span class="s1">name</span><span class="s2">} </span><span class="s4">has been changed!&quot;</span><span class="s3">)</span>
+                    <span class="s2">elif </span><span class="s1">editActivity </span><span class="s3">== </span><span class="s4">&quot;role&quot;</span><span class="s3">:</span>
+                        <span class="s1">activity</span><span class="s3">.</span><span class="s1">role </span><span class="s3">= </span><span class="s1">input</span><span class="s3">(</span><span class="s4">&quot;Please enter the role of the activity: &quot;</span><span class="s3">)</span>
+                        <span class="s1">print</span><span class="s3">(</span><span class="s4">f&quot;</span><span class="s2">{</span><span class="s1">activity</span><span class="s3">.</span><span class="s1">name</span><span class="s2">} </span><span class="s4">has been changed!&quot;</span><span class="s3">)</span>
+                    <span class="s2">elif </span><span class="s1">editActivity </span><span class="s3">== </span><span class="s4">&quot;starttime&quot;</span><span class="s3">:</span>
+                        <span class="s1">startTime </span><span class="s3">= </span><span class="s1">input</span><span class="s3">(</span><span class="s4">&quot;Please enter the start time of the activity: &quot;</span><span class="s3">)</span>
+                        <span class="s2">try</span><span class="s3">:</span>
+                            <span class="s1">activity</span><span class="s3">.</span><span class="s1">startTime </span><span class="s3">= </span><span class="s1">datetime</span><span class="s3">.</span><span class="s1">datetime</span><span class="s3">.</span><span class="s1">strptime</span><span class="s3">(</span><span class="s1">startTime</span><span class="s3">, </span><span class="s4">&quot;%Y-%m-%d&quot;</span><span class="s3">)</span>
+                            <span class="s1">print</span><span class="s3">(</span><span class="s4">f&quot;</span><span class="s2">{</span><span class="s1">activity</span><span class="s3">.</span><span class="s1">name</span><span class="s2">} </span><span class="s4">has been changed!&quot;</span><span class="s3">)</span>
+                        <span class="s2">except </span><span class="s1">ValueError</span><span class="s3">:</span>
+                            <span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;Invalid start time.&quot;</span><span class="s3">)</span>
+                    <span class="s2">else</span><span class="s3">:</span>
+                        <span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;Unable to perform the task.&quot;</span><span class="s3">)</span>
+        <span class="s2">if not </span><span class="s1">found</span><span class="s3">:</span>
+            <span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;No activity of the sort found.&quot;</span><span class="s3">)</span>
+
+<span class="s2">def </span><span class="s1">sortExtracurriculars</span><span class="s3">():</span>
+    <span class="s2">for </span><span class="s1">category </span><span class="s2">in </span><span class="s1">extracurriculars</span><span class="s3">:</span>
+        <span class="s1">extracurriculars</span><span class="s3">[</span><span class="s1">category</span><span class="s3">].</span><span class="s1">sort</span><span class="s3">(</span><span class="s1">key</span><span class="s3">=</span><span class="s2">lambda </span><span class="s1">activity</span><span class="s3">: </span><span class="s1">activity</span><span class="s3">.</span><span class="s1">name</span><span class="s3">.</span><span class="s1">lower</span><span class="s3">())</span>
+        <span class="s2">for </span><span class="s1">activity </span><span class="s2">in </span><span class="s1">extracurriculars</span><span class="s3">[</span><span class="s1">category</span><span class="s3">]:</span>
+            <span class="s1">print</span><span class="s3">(</span><span class="s4">f&quot;</span><span class="s2">{</span><span class="s1">category</span><span class="s3">.</span><span class="s1">capitalize</span><span class="s3">()</span><span class="s2">}</span><span class="s4">: </span><span class="s2">{</span><span class="s1">activity</span><span class="s3">.</span><span class="s1">name</span><span class="s2">} </span><span class="s4">(</span><span class="s2">{</span><span class="s1">activity</span><span class="s3">.</span><span class="s1">role</span><span class="s2">}</span><span class="s4">) - </span><span class="s2">{</span><span class="s1">activity</span><span class="s3">.</span><span class="s1">getTime</span><span class="s3">()</span><span class="s2">}</span><span class="s4">&quot;</span><span class="s3">)</span>
+
+<span class="s2">def </span><span class="s1">mainMenu</span><span class="s3">():</span>
+    <span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;Date and Time accessed: </span><span class="s2">\n</span><span class="s4">&quot; </span><span class="s3">+ </span><span class="s1">str</span><span class="s3">(</span><span class="s1">datetime</span><span class="s3">.</span><span class="s1">datetime</span><span class="s3">.</span><span class="s1">now</span><span class="s3">()))</span>
+    <span class="s1">print</span><span class="s3">()</span>
+    <span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;*EXTRACURRICULAR ACTIVITIES LIST*</span><span class="s2">\n</span><span class="s4">&quot;</span><span class="s3">)</span>
+    <span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;Programmed by: Ethan Chen</span><span class="s2">\n </span><span class="s4">&quot;</span><span class="s3">)</span>
+    <span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;1.) View a specific category.&quot;</span><span class="s3">)</span>
+    <span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;2.) Add an extracurricular.&quot;</span><span class="s3">)</span>
+    <span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;3.) Remove an extracurricular.&quot;</span><span class="s3">)</span>
+    <span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;4.) View all extracurriculars.&quot;</span><span class="s3">)</span>
+    <span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;5.) Search for an extracurricular.&quot;</span><span class="s3">)</span>
+    <span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;6.) Edit an Extracurricular.&quot;</span><span class="s3">)</span>
+    <span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;7.) Sort extracurriculars.&quot;</span><span class="s3">)</span>
+    <span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;8.) Exit the program.&quot;</span><span class="s3">)</span>
+
+<span class="s1">running </span><span class="s3">= </span><span class="s2">True</span>
+<span class="s1">loadProgram</span><span class="s3">()</span>
+<span class="s2">while </span><span class="s1">running</span><span class="s3">:</span>
+    <span class="s1">mainMenu</span><span class="s3">()</span>
+    <span class="s1">choice </span><span class="s3">= </span><span class="s1">input</span><span class="s3">(</span><span class="s4">&quot;What is your desired action? Please choose a number.</span><span class="s2">\n</span><span class="s4">&quot;</span><span class="s3">)</span>
+    <span class="s2">if </span><span class="s1">choice </span><span class="s3">== </span><span class="s4">&quot;1&quot;</span><span class="s3">:</span>
+        <span class="s1">viewCategory</span><span class="s3">()</span>
+    <span class="s2">elif </span><span class="s1">choice </span><span class="s3">== </span><span class="s4">&quot;2&quot;</span><span class="s3">:</span>
+        <span class="s1">addExtracurricular</span><span class="s3">()</span>
+        <span class="s1">saveProgram</span><span class="s3">()</span>
+    <span class="s2">elif </span><span class="s1">choice </span><span class="s3">== </span><span class="s4">&quot;3&quot;</span><span class="s3">:</span>
+        <span class="s1">removeExtracurricular</span><span class="s3">()</span>
+    <span class="s2">elif </span><span class="s1">choice </span><span class="s3">== </span><span class="s4">&quot;4&quot;</span><span class="s3">:</span>
+        <span class="s1">viewExtracurriculars</span><span class="s3">()</span>
+    <span class="s2">elif </span><span class="s1">choice </span><span class="s3">== </span><span class="s4">&quot;5&quot;</span><span class="s3">:</span>
+        <span class="s1">searchExtracurricular</span><span class="s3">()</span>
+    <span class="s2">elif </span><span class="s1">choice </span><span class="s3">== </span><span class="s4">&quot;6&quot;</span><span class="s3">:</span>
+        <span class="s1">editExtracurricular</span><span class="s3">()</span>
+    <span class="s2">elif </span><span class="s1">choice </span><span class="s3">== </span><span class="s4">&quot;7&quot;</span><span class="s3">:</span>
+        <span class="s1">sortExtracurriculars</span><span class="s3">()</span>
+    <span class="s2">elif </span><span class="s1">choice </span><span class="s3">== </span><span class="s4">&quot;8&quot;</span><span class="s3">:</span>
+        <span class="s1">saveProgram</span><span class="s3">()</span>
+        <span class="s1">running </span><span class="s3">= </span><span class="s2">False</span>
+
+<span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;Please come again!&quot;</span><span class="s3">)</span></pre>
+</body>
+</html>
